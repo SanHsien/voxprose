@@ -158,3 +158,7 @@ VoxProse 是 [`jfamily4tw/voicetype4tw-mac`](https://github.com/jfamily4tw/voice
 ## 授權
 
 本專案採 [MIT License](LICENSE)。使用、修改或散布時請保留授權與必要署名；詳細來源見 [NOTICE.md](NOTICE.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
