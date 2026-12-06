@@ -149,6 +149,16 @@ class AboutDialog(QDialog):
             f"color: {muted_color}; font-size: 13px; line-height: 1.55;"
         )
         credits_layout.addWidget(credits)
+
+        support_link = QLabel(
+            '支持維護 / Support: <a href="https://ko-fi.com/SanHsien" '
+            f'style="color: #7d61ff;">https://ko-fi.com/SanHsien</a>'
+        )
+        support_link.setOpenExternalLinks(True)
+        support_link.setTextFormat(Qt.TextFormat.RichText)
+        support_link.setStyleSheet(f"color: {muted_color}; font-size: 13px;")
+        credits_layout.addWidget(support_link)
+
         layout.addWidget(credits_card)
         layout.addStretch()
 
