@@ -14,7 +14,7 @@ faster-whisper>=1.0.0,<2
 # Silero VAD 直接 import；用範圍而非釘單版，讓 pip 依 Python 3.10-3.14
 # 各自解析有相容 wheel 的 onnxruntime 版本。
 onnxruntime>=1.14,<2
-httpx>=0.27.0,<1
+httpx>=0.29.0,<1
 # certifi uses calendar versioning (YYYY.MM.DD); the ceiling caps the year.
 certifi>=2024.2.2,<2027
 numpy>=1.26.0,<3
