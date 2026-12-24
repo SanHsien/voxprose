@@ -2,7 +2,7 @@
 # to build cleanly in CI as of 2026-07-20 (see docs/DECISIONS.md). Lower
 # bounds are unchanged; ceilings only block untested major upgrades, not
 # routine patch/minor updates.
-PyQt6>=6.12.1,<7
+PyQt6>=6.12.2,<7
 Pillow>=10.2.0,<14
 # pywin32 has no major.minor.patch scheme — each release is a bare build
 # number (currently 312) bumped roughly annually alongside new Python
