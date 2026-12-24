@@ -10,7 +10,7 @@ Pillow>=10.2.0,<14
 # than a semver major bound; see docs/DECISIONS.md.
 pywin32>=312,<400
 pyperclip>=1.8.2,<2
-faster-whisper>=1.0.0,<2
+faster-whisper>=1.2.1,<2
 # Silero VAD 直接 import；用範圍而非釘單版，讓 pip 依 Python 3.10-3.14
 # 各自解析有相容 wheel 的 onnxruntime 版本。
 onnxruntime>=1.14,<2
