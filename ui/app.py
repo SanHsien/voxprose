@@ -386,7 +386,7 @@ class VoiceTypeApp(QObject):
             try:
                 from stt.hallucination_filter import is_hallucination
                 if is_hallucination(text):
-                    log.info(f"[process] Hallucination filtered: {text!r}")
+                    log.info(f"[process] Hallucination filtered ({len(text)} chars)")
                     self.ui_signal.emit({"type": "hide", "value": None})
                     return
             except Exception as e:
@@ -439,8 +439,10 @@ class VoiceTypeApp(QObject):
             llm_enabled = self.config.get("llm_enabled", False)
 
             output_content = text
+            unrefined_reason = None  # 有值代表該潤飾卻沒潤飾成功，貼上後要告訴使用者
 
             if (llm_enabled or showcase_mode or action_mode or is_demo) and self.llm:
+                from llm.base import UnrefinedText, describe_error
                 try:
                     if is_demo:
                         # V80: 情境模擬 Demo 版 (全靈魂展示)
@@ -460,6 +462,8 @@ class VoiceTypeApp(QObject):
                                 s_start = time.time()
                                 s_refined = self.llm.refine(text, full_p)
                                 s_dur = time.time() - s_start
+                                if isinstance(s_refined, UnrefinedText):
+                                    return f"[{s_name}] 未潤飾（{s_refined.reason}）：{s_refined}"
                                 return f"[{s_name}] {s_refined} ({s_dur:.1f}s)"
                             except Exception as e:
                                 return f"[{s_name}] 處理失敗: {e}"
@@ -479,30 +483,33 @@ class VoiceTypeApp(QObject):
                         llm_start_time = time.time()
                         refined = self.llm.refine(text, prompt)
                         llm_duration = time.time() - llm_start_time
-                        is_llm_used = True
-                        
-                        # 標點處理
-                        from utils.punctuation import to_fullwidth_punctuation
-                        refined = to_fullwidth_punctuation(refined, self.config.get("translation_lang"))
-                        
-                        # V88: 通用後處理，硬核剔除可能的前綴雜訊
-                        noise_prefixes = ["草稿：", "草稿:", "Draft:", "Result:", "潤飾後：", "潤飾後:"]
-                        for prefix in noise_prefixes:
-                            if refined.startswith(prefix):
-                                refined = refined[len(prefix):].strip()
-                        
-                        final_text = refined # Use for session stats
-                        
-                        if showcase_mode:
-                            stt_header = f"[STT] {text} ({stt_duration:.1f}s)"
-                            output_content = f"{stt_header}\n\n[{active_scenario}] {refined} ({llm_duration:.1f}s)"
-                        elif mode_prefix_enabled:
-                            output_content = f"[{active_scenario}] {refined}"
+                        if isinstance(refined, UnrefinedText):
+                            unrefined_reason = refined.reason
                         else:
-                            output_content = refined
+                            is_llm_used = True
+                        
+                            # 標點處理
+                            from utils.punctuation import to_fullwidth_punctuation
+                            refined = to_fullwidth_punctuation(refined, self.config.get("translation_lang"))
+                        
+                            # V88: 通用後處理，硬核剔除可能的前綴雜訊
+                            noise_prefixes = ["草稿：", "草稿:", "Draft:", "Result:", "潤飾後：", "潤飾後:"]
+                            for prefix in noise_prefixes:
+                                if refined.startswith(prefix):
+                                    refined = refined[len(prefix):].strip()
+                        
+                            final_text = refined # Use for session stats
+                        
+                            if showcase_mode:
+                                stt_header = f"[STT] {text} ({stt_duration:.1f}s)"
+                                output_content = f"{stt_header}\n\n[{active_scenario}] {refined} ({llm_duration:.1f}s)"
+                            elif mode_prefix_enabled:
+                                output_content = f"[{active_scenario}] {refined}"
+                            else:
+                                output_content = refined
                             
                 except Exception as e:
-                    log.error(f"[llm] Display mode error: {e}")
+                    unrefined_reason = describe_error(e)
                     output_content = text
                     final_text = text
 
@@ -513,8 +520,14 @@ class VoiceTypeApp(QObject):
 
             self.injector.inject(output_content)
             
-            # V78: 只有在一切成功後才設定為 done。
-            self.ui_signal.emit({"type": "state", "value": "done"})
+            if unrefined_reason is not None:
+                # 文字已經貼上，但不是潤飾過的版本：明確告訴使用者，不要顯示成一般的完成。
+                log.warning(f"[llm] Not refined, original text kept: {unrefined_reason}")
+                self.ui_signal.emit({"type": "state", "value": "error"})
+                self.ui_signal.emit({"type": "suffix", "value": "未潤飾，已保留原文"})
+            else:
+                # V78: 只有在一切成功後才設定為 done。
+                self.ui_signal.emit({"type": "state", "value": "done"})
 
             # v2.8.27_V61: Record session stats
             try:

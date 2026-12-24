@@ -1,5 +1,5 @@
 import httpx
-from .base import BaseLLM
+from .base import BaseLLM, UnrefinedText, describe_error
 from .prompts import get_default_system_prompt
 
 class DeepSeekLLM(BaseLLM):
@@ -12,7 +12,7 @@ class DeepSeekLLM(BaseLLM):
 
     def refine(self, text: str, prompt: str) -> str:
         if not self.api_key:
-            return text
+            return UnrefinedText(text, "未設定 API 金鑰")
         effective_prompt = prompt or get_default_system_prompt(self.language)
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -36,5 +36,5 @@ class DeepSeekLLM(BaseLLM):
             resp.raise_for_status()
             return resp.json()["choices"][0]["message"]["content"].strip()
         except Exception as e:
-            print(f"[DeepSeek LLM Error] {e}")
-            return text
+            print(f"[DeepSeek LLM Error] {describe_error(e)}")
+            return UnrefinedText(text, describe_error(e))

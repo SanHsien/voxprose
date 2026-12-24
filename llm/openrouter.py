@@ -1,5 +1,5 @@
 import httpx
-from .base import BaseLLM
+from .base import BaseLLM, UnrefinedText, describe_error
 from .prompts import get_default_system_prompt
 
 # Mac 主線 16-4（51094bf:llm/openrouter.py，v2.9.16）移植：
@@ -46,7 +46,7 @@ class OpenRouterLLM(BaseLLM):
 
     def refine(self, text: str, prompt: str) -> str:
         if not self.api_key:
-            return text
+            return UnrefinedText(text, "未設定 API 金鑰")
         effective_prompt = prompt or get_default_system_prompt(self.language)
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -82,16 +82,16 @@ class OpenRouterLLM(BaseLLM):
 
             except httpx.TimeoutException:
                 print(f"[LLM] Timeout (15s) - Fast fail fallback to raw text")
-                return text
+                return UnrefinedText(text, "逾時")
             except httpx.HTTPStatusError as e:
-                print(f"[LLM] API Error (HTTP {e.response.status_code}): {e.response.text[:200]}")
+                print(f"[LLM] API Error (HTTP {e.response.status_code})")
                 if _is_missing_model_error(e.response):
                     print(f"[LLM] Model unavailable on OpenRouter, trying fallback.")
                     continue
-                return text
+                return UnrefinedText(text, describe_error(e))
             except Exception as e:
-                print(f"[LLM] Connection Failed / Unknown Error: {e}")
-                return text
+                print(f"[LLM] Connection Failed / Unknown Error: {describe_error(e)}")
+                return UnrefinedText(text, describe_error(e))
 
         print("[LLM] All OpenRouter fallback models failed; returning raw text.")
-        return text
+        return UnrefinedText(text, "沒有可用的模型")

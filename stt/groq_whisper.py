@@ -20,5 +20,5 @@ class GroqWhisperSTT(BaseSTT):
             response_format="text",
         )
         text = transcription.strip() if isinstance(transcription, str) else transcription.text.strip()
-        print(f"[stt] Groq transcribed: {text}")
+        print(f"[stt] Groq transcribed ({len(text)} chars)")
         return text

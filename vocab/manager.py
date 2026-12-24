@@ -118,11 +118,13 @@ def learn_from_text_with_llm(llm_client, text: str):
     if not llm_client or not text or len(text) < 5:
         return
     
+    from llm.base import UnrefinedText
+
     prompt = "你是語音辨識助手。請從以下文字中提取出 1-3 個可能的專有名詞、人名或專業術語（繁體中文）。只需回傳詞彙，以逗號分隔。如果沒有明顯的關鍵字，請回傳空字串。\n\n文字內容：\n"
     try:
         # 使用快速模式或特定的細簡 prompt
         keywords_str = llm_client.refine(text, prompt)
-        if keywords_str:
+        if keywords_str and not isinstance(keywords_str, UnrefinedText):
             # 簡單清理
             keywords = [k.strip() for k in keywords_str.replace("，", ",").split(",") if k.strip()]
             if keywords:
@@ -131,9 +133,9 @@ def learn_from_text_with_llm(llm_client, text: str):
                     # AI 抓到的詞給予較高的初始權重（例如 2 次）
                     memory[k] = memory.get(k, 0) + 2
                 _save_auto_memory(memory)
-                print(f"[vocab] AI 抓取到關鍵字: {keywords}")
+                print(f"[vocab] AI 抓取到 {len(keywords)} 個關鍵字")
     except Exception as e:
-        print(f"[vocab] LLM 關鍵字提取失敗: {e}")
+        print(f"[vocab] LLM 關鍵字提取失敗: {type(e).__name__}")
 
 
 def load_all_learned_words() -> list:
@@ -229,7 +231,7 @@ def apply_vocab_correction(text: str) -> str:
             elif fuzzy_enabled and _edit_distance_1(substr, vocab_word):
                 result.append(vocab_word)
                 i += wlen
-                print(f"[vocab] 修正: 「{substr}」→「{vocab_word}」")
+                print(f"[vocab] 套用一處詞庫修正（{wlen} 字）")
             else:
                 result.append(text[i])
                 i += 1

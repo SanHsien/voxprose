@@ -1,5 +1,5 @@
 import httpx
-from .base import BaseLLM
+from .base import BaseLLM, UnrefinedText, describe_error
 from .prompts import get_default_system_prompt
 
 class GeminiLLM(BaseLLM):
@@ -12,7 +12,7 @@ class GeminiLLM(BaseLLM):
 
     def refine(self, text: str, prompt: str) -> str:
         if not self.api_key:
-            return text
+            return UnrefinedText(text, "未設定 API 金鑰")
         effective_prompt = prompt or get_default_system_prompt(self.language)
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         payload = {
@@ -34,5 +34,5 @@ class GeminiLLM(BaseLLM):
             resp.raise_for_status()
             return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
         except Exception as e:
-            print(f"[Gemini LLM Error] {e}")
-            return text
+            print(f"[Gemini LLM Error] {describe_error(e)}")
+            return UnrefinedText(text, describe_error(e))

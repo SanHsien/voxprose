@@ -1,5 +1,5 @@
 import anthropic
-from .base import BaseLLM
+from .base import BaseLLM, UnrefinedText
 from .prompts import get_default_system_prompt
 from net_config import CLOUD_REQUEST_TIMEOUT_SECONDS
 
@@ -25,7 +25,7 @@ class ClaudeLLM(BaseLLM):
 
     def refine(self, text: str, prompt: str) -> str:
         if not self.api_key:
-            return text
+            return UnrefinedText(text, "未設定 API 金鑰")
         effective_prompt = prompt or get_default_system_prompt(self.language)
         message = self.client.messages.create(
             model=self.model,
@@ -39,5 +39,5 @@ class ClaudeLLM(BaseLLM):
         )
         # 回應開頭可能是 thinking 塊，依型別取文字塊，不依位置。
         result = "".join(b.text for b in message.content if getattr(b, "type", "") == "text").strip()
-        print(f"[llm] Claude refined: {result}")
+        print(f"[llm] Claude refined ({len(result)} chars)")
         return result

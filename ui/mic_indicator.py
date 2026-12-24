@@ -148,6 +148,8 @@ class MicIndicatorWindow(QWidget):
 
     def set_state(self, state: str):
         self._state = state
+        # 附註只屬於當下這個狀態：不清掉的話，上一次的提示會留到下一次錄音。
+        self._label_suffix = ""
         if state == "done":
             self.trigger_flash()
             # "完成" 狀態多留一會兒
@@ -220,8 +222,9 @@ class MicIndicatorWindow(QWidget):
         prefix_w = fm_prefix.horizontalAdvance(self._prefix) if self._prefix else 0
         prefix_gap = 8 if prefix_w > 0 else 0
         bar_w, gap = 3, 2
-        total_bars = len(self._bars)
-        bars_w = total_bars * (bar_w + gap) - gap
+        # 錯誤狀態不畫音量波形：視窗固定 180px，留給說明文字才不會被切掉。
+        bars = [] if self._state == "error" else self._bars
+        bars_w = max(0, len(bars) * (bar_w + gap) - gap)
         label_map = {
             "recording": "錄音中...", 
             "ai_recording": "錄音中...", 
@@ -239,7 +242,7 @@ class MicIndicatorWindow(QWidget):
             label_text = f"錯誤: {self._label_suffix}"
             
         label_w = fm_label.horizontalAdvance(label_text)
-        label_gap = 8 if label_w > 0 else 0
+        label_gap = 8 if label_w > 0 and bars_w > 0 else 0
         total_content_w = prefix_w + prefix_gap + bars_w + label_gap + label_w
         start_x = (self.width() - total_content_w) // 2
 
@@ -253,7 +256,7 @@ class MicIndicatorWindow(QWidget):
 
         center_y = self.height() // 2
         max_bar_h = 18
-        for i, val in enumerate(self._bars):
+        for i, val in enumerate(bars):
             h = max(2, int(val * max_bar_h))
             x = start_x + i * (bar_w + gap)
             y = center_y - h // 2

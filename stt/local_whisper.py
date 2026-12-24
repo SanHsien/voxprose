@@ -57,6 +57,6 @@ class LocalWhisperSTT(BaseSTT):
             condition_on_previous_text=False,
         )
         text = "".join(seg.text for seg in segments).strip()
-        log.info(f"[stt] Transcribed ({info.language}): {text}")
+        log.info(f"[stt] Transcribed ({info.language}, {len(text)} chars)")
         return text
 

@@ -278,7 +278,7 @@ def _stt_worker(pipe_conn: multiprocessing.connection.Connection, config: dict):
                         text = "".join(seg.text for seg in segments).strip()
                         trans_duration = time.time() - start_time
                         
-                        log.info(f"[stt-worker] Result: '{text}' (Time: {trans_duration:.2f}s, Prob: {info.language_probability:.2f})")
+                        log.info(f"[stt-worker] Result: {len(text)} chars (Time: {trans_duration:.2f}s, Prob: {info.language_probability:.2f})")
                         pipe_conn.send({"type": "result", "text": text, "info": info.language, "id": req_id})
                     except Exception as trans_e:
                         log.error(f"[stt-worker] Transcription error: {trans_e}\n{traceback.format_exc()}")
@@ -465,7 +465,7 @@ class SubprocessWhisperSTT(BaseSTT):
 
                         if msg_type == "result":
                             text_result = msg.get("text", "")
-                            print(f"[stt-mgr] Received result ({msg.get('info', 'zh')}): {text_result}")
+                            print(f"[stt-mgr] Received result ({msg.get('info', 'zh')}, {len(text_result)} chars)")
                             return text_result
                         elif msg_type == "error":
                             raise RuntimeError(msg.get("message"))
