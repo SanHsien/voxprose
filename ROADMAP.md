@@ -5,8 +5,8 @@
 
 ## 現況
 
-聲成文 VoxProse：Windows 10/11 本機優先語音輸入工具（Whisper → 可選 LLM 潤飾／翻譯 → 貼回前景視窗），是 `jfamily4tw/voicetype4tw-mac` 的 Windows-only fork，私有（`AGENTS.md`）。健康：`main` 的 CI 與 CodeQL 最近一次 success（2026-10-28，`31aa9db3c894`）；open issue 0、open PR 0、Dependabot 與 Code scanning 告警 0；最新 release 是 v3.4.6（2026-12-25）。上游審到哪裡看 `docs/UPSTREAM.md` 的 sync-points；上游更新檢查最近一次 success（2026-10-26），沒有待審項目。卡住的是需要真人、真 API key 的驗證，不是程式缺陷。
-2026-12-25 更新：發布 v3.4.6（潤飾失敗會明確提示、日誌不再記錄口述內容、Claude 預設模型更新）；實機驗證（27-1、27-2、28-3）受限於真機音訊與真 API key 硬限制已移至中期表格；近期項目已全數清空。
+聲成文 VoxProse：Windows 10/11 本機優先語音輸入工具（Whisper → 可選 LLM 潤飾／翻譯 → 貼回前景視窗），是 `jfamily4tw/voicetype4tw-mac` 的 Windows-only fork，私有（`AGENTS.md`）。健康：`main` 的 CI 與 CodeQL 最近一次 success（2026-10-28，`31aa9db3c894`）；open issue 0、open PR 0、Dependabot 與 Code scanning 告警 0；最新 release 是 v3.4.7（2026-12-25）。上游審到哪裡看 `docs/UPSTREAM.md` 的 sync-points；上游更新檢查最近一次 success（2026-10-26），沒有待審項目。卡住的是需要真人、真 API key 的驗證，不是程式缺陷。
+2026-12-25 更新：發布 v3.4.7（潤飾失敗會明確提示、日誌不再記錄口述內容、Claude 預設模型更新）；實機驗證（27-1、27-2、28-3）受限於真機音訊與真 API key 硬限制已移至中期表格；近期項目已全數清空。
 
 ## 近期：可以直接動手
 

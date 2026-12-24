@@ -1,5 +1,5 @@
 # CUDA acceleration libraries for faster-whisper (ctranslate2).
 # Only needed on machines with an NVIDIA GPU; setup_win.bat installs this
 # automatically when nvidia-smi is present. Without these the app runs on CPU.
-nvidia-cublas-cu12>=12.9.3.13,<13
+nvidia-cublas-cu12>=12.9.2.10,<13
 nvidia-cudnn-cu12>=9.29.0.40,<10

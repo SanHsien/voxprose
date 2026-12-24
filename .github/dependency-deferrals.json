@@ -1,1 +1,7 @@
-{}
+{
+  "nvidia-cublas-cu12": {
+    "deferredLatest": "12.9.3.13",
+    "reviewed": "2026-12-25",
+    "reason": "12.9.3.13 只發布 Linux 版，沒有 Windows wheel；下限調到它會讓有 NVIDIA 顯卡的安裝與 NoModel 發行包建置失敗。最後一個有 Windows 版的是 12.9.2.10。等新版重新提供 win_amd64 再升。"
+  }
+}

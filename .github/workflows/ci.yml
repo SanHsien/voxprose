@@ -47,6 +47,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-win.txt
 
+      # Resolve only. A version floor without a Windows wheel breaks setup_win.bat on NVIDIA
+      # machines and the NoModel release, and nothing else in CI installs this file.
+      - name: Check that the CUDA requirements can be installed on Windows
+        run: pip install --dry-run -r requirements-cuda-win.txt
+
       - name: Install test dependencies
         run: pip install pytest pyyaml
 
