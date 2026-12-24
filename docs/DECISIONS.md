@@ -4,6 +4,12 @@
 
 > **關於歷史 commit hash**：v3.1.0 發版時 fork 開發歷史已 squash 成單一 commit（`84d1b28`）。本檔引用的更早 hash 屬 squash 前的開發過程紀錄，已不存在於 git 歷史，僅作文件內識別碼保留。
 
+## 2026-12-25 — 合併九個相依更新，anthropic 升到 2.x
+
+- **決定**：採用 Dependabot PR 7、9–16 的版本下限，一次提交。`anthropic` 由 `<1` 改成 `>=2.23.0,<3`。
+- **依據**：`llm/claude.py` 只用 `Anthropic(api_key, timeout)` 與 `messages.create(model, max_tokens, system, messages)`，在 2.25.0 實際安裝後確認這些參數都還在，文字區塊型別也沒變。九個 PR 各自的 CI 都通過。
+- **未做**：沒有真實 API key，未實際呼叫 API。
+
 ## 2026-11-22 — Claude 引擎預設模型換成 claude-haiku-5-5，不再送 temperature；2026-08-29「保留低溫」作廢
 
 - **問題**：Claude 引擎的預設路徑不能用。預設模型 `claude-3-haiku-20240307` 已在 2026-04-20 退役，Claude API 對它回 404（Anthropic 模型遷移指南 `shared/model-migration.md` §「Retired Model Replacements」，替代是 `claude-haiku-5-5`）。換成 `claude-haiku-5-5` 之後，`temperature=0.1` 又會回 400：同指南 §「Migrating to Claude Haiku 5.5」→「Breaking change 2: non-default sampling parameters return a 400」寫明 API 版本 `2023-06-01` 下 `temperature` 只能是 `1`，其他值一律 400，要求省略並改由 prompt 引導。
