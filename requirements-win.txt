@@ -8,7 +8,7 @@ Pillow>=10.2.0,<14
 # number (currently 312) bumped roughly annually alongside new Python
 # versions. "<400" is a generous ceiling on that build-number series rather
 # than a semver major bound; see docs/DECISIONS.md.
-pywin32>=306,<400
+pywin32>=312,<400
 pyperclip>=1.8.2,<2
 faster-whisper>=1.0.0,<2
 # Silero VAD 直接 import；用範圍而非釘單版，讓 pip 依 Python 3.10-3.14
