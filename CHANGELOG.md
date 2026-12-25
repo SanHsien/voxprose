@@ -255,12 +255,5 @@ v3.4.6 只有標籤、沒有發行檔：建置時發現 `nvidia-cublas-cu12` 的
 - **v2.7.32 beta**（2026-03-02）：Windows 移植起點——`KMP_DUPLICATE_LIB_OK=TRUE`、延遲導入、資料路徑導向 `%APPDATA%/VoiceType4TW`。
 - **v2.7.24-pc-stable**（2026-03-01）：Windows 初心版，建立 PC 穩定執行環境基準與 Inno Setup 安裝配置。
 
-[Unreleased]: https://github.com/SanHsien/voxprose/compare/v3.4.4...HEAD
-[3.4.4]: https://github.com/SanHsien/voxprose/compare/v3.4.3...v3.4.4
-[3.4.3]: https://github.com/SanHsien/voxprose/compare/v3.4.2...v3.4.3
-[3.4.2]: https://github.com/SanHsien/voxprose/compare/v3.4.1...v3.4.2
-[3.4.1]: https://github.com/SanHsien/voxprose/compare/v3.4.0...v3.4.1
-[3.4.0]: https://github.com/SanHsien/voxprose/compare/v3.3.0...v3.4.0
-[3.3.0]: https://github.com/SanHsien/voxprose/compare/v3.2.0...v3.3.0
-[3.2.0]: https://github.com/SanHsien/voxprose/compare/v3.1.0...v3.2.0
-[3.1.0]: https://github.com/SanHsien/voxprose/compare/b694e40...v3.1.0
+[Unreleased]: https://github.com/SanHsien/voxprose/compare/v3.4.7...HEAD
+[3.4.7]: https://github.com/SanHsien/voxprose/releases/tag/v3.4.7
