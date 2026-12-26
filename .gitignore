@@ -55,3 +55,4 @@ verbose_log.txt
 
 # 上游檢查器產生的報告（workflow 讀它寫進 job summary），不進版控
 upstream-check-report.md
+dependency-freshness-report.md
