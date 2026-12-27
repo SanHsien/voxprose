@@ -28,5 +28,5 @@ pythonpath = ["."]
 norecursedirs = ["tests/manual", ".git", "build", "dist", ".runtime", "bundled_models", "venv", ".venv"]
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
