@@ -26,7 +26,7 @@ soundfile>=0.12.1,<1
 # install them up front instead of crashing on engine switch.
 anthropic>=2.23.0,<3
 openai>=1.30.0,<4
-groq>=0.9.0,<2
+groq>=1.7.0,<2
 # STT 後簡體→繁體轉換（utils/zh_convert.py），純 Python 實作、無外部
 # 系統相依，可安全放進一般安裝流程；未安裝時 zh_convert.py 優雅降級。
 opencc-python-reimplemented>=0.1.7,<1
