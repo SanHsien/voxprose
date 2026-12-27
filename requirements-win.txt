@@ -20,7 +20,7 @@ certifi>=2024.2.2,<2027
 numpy>=2.2.6,<3
 sounddevice>=0.5.6,<1
 requests>=2.34.2,<3
-soundfile>=0.12.1,<1
+soundfile>=0.14.0,<1
 # Optional cloud engine SDKs — imported when the user selects these engines
 # (llm/claude.py, llm/openai_llm.py, stt/groq_whisper.py). Small wheels, so
 # install them up front instead of crashing on engine switch.
