@@ -474,3 +474,11 @@ Apple Foundation Models 整套、Mac 打包鏈、Mac 專屬 UI 改動、`COMMON_
 **經過**：`nvidia-cublas-cu12` 的下限在同日升到 12.9.3.13，但那一版只有 Linux wheel，v3.4.6 的 NoModel 建置失敗；有 NVIDIA 顯卡的使用者重跑安裝也會失敗。CI 沒有安裝 CUDA 清單，所以當時全綠。
 
 **決定**：下限改為 12.9.2.10，新版列入暫緩；CI 加上「只解析、不安裝」的 CUDA 清單檢查。v3.4.6 的標籤保留、不改寫，發行檔從 v3.4.7 開始。
+
+## 2026-12-28：兩個套件不跟著提高下限
+
+**決定**：Dependabot 開的 10 個套件更新一次處理，其中 8 個採用；`onnxruntime` 與 `nvidia-cublas-cu12` 不採用，並設定不再提醒同樣的更新。
+
+**理由**：`onnxruntime` 1.24.3 沒有 Python 3.10 的版本，提高下限會讓 3.10 裝不起來；現在的寬範圍本來就會讓較新的 Python 裝到新版。`nvidia-cublas-cu12` 12.9.3.13 沒有 Windows 安裝檔，與 v3.4.6 發布失敗同一個原因。
+
+**重新檢視條件**：不再支援 Python 3.10，或 NVIDIA 發布下一版（只略過這一版，之後照常提醒）。

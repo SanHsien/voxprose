@@ -10,6 +10,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 相依套件下限提高：PyQt6 6.12.2、Pillow 12.3.0、pyperclip 1.11.0、soundfile 0.14.0、anthropic 2.25.0、groq 1.7.0。
+
 ## [3.4.7] - 2026-12-25
 
 v3.4.6 只有標籤、沒有發行檔：建置時發現 `nvidia-cublas-cu12` 的版本下限沒有 Windows 版。以下內容都在 v3.4.7。

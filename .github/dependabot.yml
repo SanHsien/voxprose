@@ -13,6 +13,13 @@ updates:
     labels:
       - "dependencies"
       - "python"
+    ignore:
+      # 刻意用寬範圍：新版不支援 Python 3.10，下限提高會讓 3.10 裝不起來。
+      - dependency-name: "onnxruntime"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      # 這一版沒有 Windows wheel；之後的版本照常提醒。
+      - dependency-name: "nvidia-cublas-cu12"
+        versions: ["12.9.3.13"]
     groups:
       cuda-runtime:
         patterns:
