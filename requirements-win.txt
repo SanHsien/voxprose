@@ -15,7 +15,7 @@ faster-whisper>=1.2.1,<2
 onnxruntime>=1.14,<2
 httpx>=0.29.0,<1
 # certifi uses calendar versioning (YYYY.MM.DD); the ceiling caps the year.
-certifi>=2024.2.2,<2027
+certifi>=2026.11.20,<2027
 numpy>=2.2.6,<3
 sounddevice>=0.5.6,<1
 requests>=2.34.2,<3
